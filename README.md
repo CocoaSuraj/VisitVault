@@ -1,6 +1,6 @@
 # Visit Vault
 
-A small SwiftUI app for field agents to log shop visits with unreliable connectivity.
+An offline-first iOS app for field agents to log and sync shop visits, built with Swift, SwiftUI, and SwiftData.
 
 ## Run
 
