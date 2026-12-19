@@ -39,7 +39,7 @@ Visits are saved before sync begins. Retry times and attempt counts are persiste
 
 ## App Demo
 
-[Watch the Visit Vault demo](docs/visit-vault-demo.mp4)
+[Watch the Visit Vault demo](docs/visit-vault-demo.mp4) · [Download MP4](docs/visit-vault-demo.mp4?raw=1)
 
 ## Tests
 
