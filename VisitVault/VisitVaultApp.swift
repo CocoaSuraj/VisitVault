@@ -2,7 +2,7 @@
 //  VisitVaultApp.swift
 //  VisitVault
 //
-//  Created by MACBOOK PRO M2 PRO  on 19/12/26.
+//  Created by Suraj Rautela on 19/12/26.
 //
 
 import SwiftUI
@@ -10,23 +10,35 @@ import SwiftData
 
 @main
 struct VisitVaultApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+    // MARK: - Dependencies
 
+    private let container: ModelContainer
+    private let store: VisitStore
+    private let syncService: VisitSyncService
+
+    // MARK: - Initialization
+
+    init() {
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            let container = try ModelContainer(for: Visit.self)
+            self.container = container
+            let store = VisitStore(context: container.mainContext)
+            self.store = store
+            self.syncService = VisitSyncService(store: store)
         } catch {
-            fatalError("Could not create ModelContainer: \(error)")
+            fatalError("Unable to initialize visit storage: \(error)")
         }
-    }()
+    }
+
+    // MARK: - Scene
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            VisitListView(
+                viewModel: VisitListViewModel(store: store, syncService: syncService),
+                makeLogViewModel: { LogVisitViewModel(store: store) }
+            )
         }
-        .modelContainer(sharedModelContainer)
+        .modelContainer(container)
     }
 }
