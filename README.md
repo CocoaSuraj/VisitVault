@@ -31,6 +31,12 @@ The script selects an available iPhone simulator, builds the app, and launches i
 
 Visits are saved before sync begins. Retry times and attempt counts are persisted. Sync runs while the app is active and resumes when it opens again. The local stub simulates upload success and failure without a server.
 
+## Screenshots
+
+| Visit list | Log visit | Empty state |
+| --- | --- | --- |
+| <img src="docs/screenshots/visit-list.png" width="220" alt="Today's visits"> | <img src="docs/screenshots/log-visit.png" width="220" alt="Log visit form"> | <img src="docs/screenshots/empty-state.png" width="220" alt="Empty visit list"> |
+
 ## App Demo
 
 [Watch the Visit Vault demo](docs/visit-vault-demo.mp4)
